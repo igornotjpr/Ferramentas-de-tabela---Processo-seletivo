@@ -12,7 +12,7 @@ Uma ficha por página. As funções citadas estão no `_logic.js` da ferramenta,
 | `ponto_20.html` | sps · Ponto 20 | `p20` | Classificação Final (.xlsx ou manual) + Inscritos (.xlsx) | tabela para copiar, CSV, textos | nenhuma |
 | `ponto_26.html` | sps · Ponto 26 | (sem prefixo) | PDF do Edital de Classificação Final + Inscritos (.xlsx) | CSV de importação no Hércules | nenhuma |
 | `residencia_convocacao.html` | residência | `cv` | PDF da Lista de dados + relatório de aprovados (.xlsx, opcional) | 6 blocos Athos, PDF | rascunho .json |
-| `residencia_classificacao.html` | residência | `cf` | PDF da Lista de dados | 6 blocos Athos, PDF | rascunho .json |
+| `residencia_classificacao.html` | residência | `cf` | PDF da Lista de dados + PDF de notas (opcional) | 6 blocos Athos, PDF | rascunho .json |
 | `residencia_hercules.html` | residência | `ed`/`li`/`rh` | PDF do Edital de Classificação Final + PDF da Lista de dados | CSV de importação no Hércules | nenhuma |
 | `fluxo.html` | fluxo | `fx`/`fluxo-` | — (é o próprio documento) | PDF, cópia .json | **Supabase** + localStorage |
 | `vagas_consulta.html` | gestão | `vg` | planilha de controle de vagas (.xlsx/.xlsm) | consulta na tela | **Supabase** + localStorage |
@@ -225,8 +225,10 @@ As três ferramentas compartilham utilitários copiados (`semAcento`, `chaveNome
 |---|---|
 | **Arquivos** | `residencia_classificacao_logic.js` |
 | **Bibliotecas** | `vendor/pdf.*`, `core.js` |
-| **Passos** | (1) Lista de dados → (2) Selecionar → (3) Tabelas de classificação → (4) Dados do edital → (5) Edital gerado |
+| **Passos** | (1) Lista de dados → (1.1, opcional) PDF de notas → (2) Selecionar → (3) Tabelas de classificação → (4) Dados do edital → (5) Edital gerado |
 
+- **PDF complementar (v3.31):** `lerNotasEdital` usa o leitor local de PDF e as linhas por coordenadas da Residência. Lê tabelas com nome e nota, com ou sem ordem, horário e divisões por reserva. No edital de convocação, a coluna “NOTA” é a **nota da prova**. No resultado das entrevistas, é a **nota da entrevista**. Colunas com a etapa por extenso têm prioridade. Cabeçalhos ambíguos e linhas com nota ausente, ilegível ou fora de 0 a 10 geram aviso.
+- **Cruzamento:** `cruzarNotasEdital` usa o nome completo normalizado. O Passo 2 pré-seleciona as correspondências únicas e mostra as notas importadas. Repetições entre tabelas contam uma vez. Homônimos, nomes ausentes e notas conflitantes ficam para conferência nos avisos. A modalidade continua vindo da lista de inscritos. O Passo 3 aproveita as notas da seleção, inclusive zero. Sem o PDF, a seleção e o preenchimento continuam manuais. O rascunho guarda as notas já processadas.
 - **Regras:** a estrutura é a mesma da Convocação, com três notas: prova, entrevista e final (`calcularMedia`). Se a nota final for editada e não bater com a média, ela aparece sinalizada (`notaFinalDivergente`). O desempate usa a nota final.
 - **Saída:** 6 blocos (o preâmbulo vem sem a linha do Tribunal, porque o Athos já a imprime), PDF e rascunho .json.
 - **Armadilha:** o HTML diz que o Bloco 1 "não sai no PDF", mas `imprimirPdf` e `copiarTudo` o incluem.

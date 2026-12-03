@@ -16,6 +16,9 @@
    em diante são escritas à mão, junto com o commit da versão. */
 
 const CHANGELOG = [
+  { v:"3.31", data:"2026-12-03", titulo:"Classificação da Residência: importação de notas por PDF",
+    itens:["O item opcional 1.1 aceita o edital de convocação ou o resultado das entrevistas. A coluna NOTA da convocação preenche a nota da prova. As notas identificadas como de entrevista preenchem o campo da entrevista.",
+           "Ao processar a lista, os inscritos identificados pelo nome aparecem marcados, com as notas disponíveis para conferência e edição. Quem aparece na ampla e nas cotas conta uma vez. A ferramenta avisa sobre homônimos, nomes ausentes, linhas ilegíveis e notas divergentes."] },
   { v:"3.30.1", data:"2026-11-26", titulo:"Pontos 18 e 20: tabela pronta para colar no Athos (borda, espaçamento e negrito)",
     itens:["A tabela do bloco de conteúdo do Athos passa a levar a borda também como atributo da tabela, como a do Ponto 20. O Athos apaga a formatação de estilo ao colar, e a borda sumia. O PDF não muda.",
            "O bloco de conteúdo já sai com as linhas em branco que eram acrescentadas à mão: uma antes da frase de abertura, uma entre ela e a linha DATA:, uma antes e outra depois da tabela (entre ENDEREÇO: e a tabela, e entre a tabela e OBSERVAÇÕES:) e uma depois da última linha.",

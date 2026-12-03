@@ -44,6 +44,8 @@ Resumo do quadro inicial (`QUADRO_SEMENTE` em `fluxo_logic.js`). **O quadro vivo
 
 Residência: Convocação para Entrevista → Classificação Final → Arquivo do Hércules (ensalamento previsto, ainda não construído).
 
+Na Residência, a coluna **NOTA** do edital de convocação para entrevista registra a **nota da prova**. Para a Classificação Final, a nota da entrevista vem do resultado informado pela unidade. O horário da convocação e a repetição de um nome nas listas de reserva não representam outra avaliação.
+
 ## Reservas de vagas (cotas)
 
 | Código no edital | Grupo | % (modelos) | Coluna do Hércules | Residência |
